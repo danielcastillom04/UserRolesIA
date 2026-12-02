@@ -1,0 +1,10 @@
+@model TicketStatus
+@{ ViewData["Title"] = "Crear estado"; }
+<h1>Crear estado</h1>
+<form asp-action="Create" method="post" class="form-panel">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Name" class="form-label">Nombre</label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Guardar</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

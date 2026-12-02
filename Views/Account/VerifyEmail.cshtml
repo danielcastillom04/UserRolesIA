@@ -1,0 +1,18 @@
+@model VerifyEmailViewModel
+@{
+    Layout = "_AccountLayout";
+    ViewData["Title"] = "Recuperar cuenta";
+}
+<section class="account-card">
+    <h1 class="h3">Recuperar cuenta</h1>
+    @if (TempData["StatusMessage"] is string message) { <div class="alert alert-info">@message</div> }
+    <p>La recuperación por correo requiere configurar un proveedor de correo. La página no permite restablecer la contraseña usando únicamente el email.</p>
+    <form asp-action="VerifyEmail" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label">Correo electrónico</label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        <button type="submit" class="btn btn-primary">Continuar</button>
+        <a asp-action="Login" class="btn btn-outline-secondary">Volver</a>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

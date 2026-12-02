@@ -1,0 +1,45 @@
+.account-page {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    place-items: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #e8f0ff 0%, #f5f7fb 52%, #dce8f8 100%);
+}
+
+.account-shell {
+    width: min(100%, 480px);
+}
+
+.account-brand {
+    display: block;
+    margin-bottom: 1rem;
+    color: #17335f;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.account-card {
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1rem 3rem rgb(28 48 78 / 14%);
+}
+
+.account-card h1 {
+    margin-bottom: 1.5rem;
+    color: #17335f;
+}
+
+.account-card .form-control {
+    min-height: 2.8rem;
+}
+
+@media (max-width: 480px) {
+    .account-page {
+        padding: 1rem;
+    }
+}

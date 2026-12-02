@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Gestión de usuarios y tickets</h1>
+    <p>Administra solicitudes de soporte y consulta su seguimiento.</p>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Register">Registrarse</a>
+    }
+    else if (User.IsInRole("User"))
+    {
+        <a class="btn btn-primary" asp-controller="Ticket" asp-action="CreateUserTicket">Crear ticket</a>
+        <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="MyTickets">Mis tickets</a>
+    }
+    else if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary" asp-controller="Ticket" asp-action="Index">Administrar tickets</a>
+    }
+</div>

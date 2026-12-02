@@ -1,0 +1,16 @@
+@model Ticket
+@{ ViewData["Title"] = "Crear ticket"; }
+<h1>Crear ticket</h1>
+<form asp-action="Create" method="post" class="form-panel">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="TicketNumber" class="form-label">Número (opcional)</label><input asp-for="TicketNumber" class="form-control" /><span asp-validation-for="TicketNumber" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Title" class="form-label">Título</label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Description" class="form-label">Descripción</label><textarea asp-for="Description" class="form-control" rows="5"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="StatusId" class="form-label">Estado</label><select asp-for="StatusId" asp-items="ViewBag.StatusId" class="form-select"><option value="">Sin asignar</option></select></div>
+    <div class="mb-3"><label asp-for="PriorityId" class="form-label">Prioridad</label><select asp-for="PriorityId" asp-items="ViewBag.PriorityId" class="form-select"><option value="">Sin asignar</option></select></div>
+    <div class="mb-3"><label asp-for="AssignedToId" class="form-label">Asignado a</label><select asp-for="AssignedToId" asp-items="ViewBag.AssignedToId" class="form-select"><option value="">Sin asignar</option></select></div>
+    <div class="mb-3"><label asp-for="DueDate" class="form-label">Fecha límite</label><input asp-for="DueDate" type="datetime-local" class="form-control" /></div>
+    <button class="btn btn-primary" type="submit">Guardar</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

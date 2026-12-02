@@ -1,0 +1,9 @@
+@model Ticket
+@{ ViewData["Title"] = "Eliminar ticket"; }
+<h1>Eliminar ticket</h1>
+<div class="alert alert-warning">¿Seguro que quieres eliminar @Model.TicketNumber — @Model.Title?</div>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Eliminar definitivamente</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

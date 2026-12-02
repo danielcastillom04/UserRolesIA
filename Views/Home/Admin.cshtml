@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Administración"; }
+<h1>Panel de administración</h1>
+<p>Gestiona usuarios, tickets y catálogos.</p>
+<div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" asp-controller="Ticket" asp-action="Index">Tickets</a>
+    <a class="btn btn-outline-primary" asp-controller="TicketStatus" asp-action="Index">Estados</a>
+    <a class="btn btn-outline-primary" asp-controller="PriorityTicket" asp-action="Index">Prioridades</a>
+</div>

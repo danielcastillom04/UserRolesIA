@@ -1,0 +1,16 @@
+@model Ticket
+@{ ViewData["Title"] = "Detalles del ticket"; }
+<h1>Ticket @Model.TicketNumber</h1>
+<dl class="row">
+    <dt class="col-sm-3">Título</dt><dd class="col-sm-9">@Model.Title</dd>
+    <dt class="col-sm-3">Descripción</dt><dd class="col-sm-9">@Model.Description</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.Status?.Name</dd>
+    <dt class="col-sm-3">Prioridad</dt><dd class="col-sm-9">@Model.Priority?.Name</dd>
+    <dt class="col-sm-3">Asignado a</dt><dd class="col-sm-9">@Model.AssignedTo?.FullName</dd>
+    <dt class="col-sm-3">Creado por</dt><dd class="col-sm-9">@Model.CreatedBy?.FullName</dd>
+    <dt class="col-sm-3">Fecha de creación</dt><dd class="col-sm-9">@Model.CreatedAT.ToLocalTime().ToString("g")</dd>
+    <dt class="col-sm-3">Fecha límite</dt><dd class="col-sm-9">@Model.DueDate?.ToLocalTime().ToString("g")</dd>
+    <dt class="col-sm-3">Resuelto por</dt><dd class="col-sm-9">@Model.ResolvedBy?.FullName</dd>
+    <dt class="col-sm-3">Cerrado por</dt><dd class="col-sm-9">@Model.ClosedBy?.FullName</dd>
+</dl>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver</a>

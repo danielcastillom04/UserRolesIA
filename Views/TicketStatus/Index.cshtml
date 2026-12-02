@@ -1,0 +1,10 @@
+@model IEnumerable<TicketStatus>
+@{ ViewData["Title"] = "Estados"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h1>Estados de ticket</h1><a asp-action="Create" class="btn btn-primary">Crear estado</a></div>
+@if (TempData["ErrorMessage"] is string error) { <div class="alert alert-danger">@error</div> }
+<table class="table table-striped"><thead><tr><th>Nombre</th><th>Creado</th><th>Actualizado</th><th></th></tr></thead><tbody>
+@foreach (var status in Model)
+{
+    <tr><td>@status.Name</td><td>@status.CreatedAt.ToLocalTime().ToString("g")</td><td>@status.UpdatedAt.ToLocalTime().ToString("g")</td><td class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@status.Id">Editar</a><form asp-action="Delete" asp-route-id="@status.Id" method="post" onsubmit="return confirm('¿Eliminar este estado?');">@Html.AntiForgeryToken()<button class="btn btn-link text-danger p-0" type="submit">Eliminar</button></form></td></tr>
+}
+</tbody></table>

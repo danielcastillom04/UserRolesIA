@@ -1,0 +1,11 @@
+@model CreateUserTicketViewModel
+@{ ViewData["Title"] = "Crear ticket"; }
+<h1>Crear ticket</h1>
+<form asp-action="CreateUserTicket" method="post" class="form-panel">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Title" class="form-label">Título</label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Description" class="form-label">Descripción</label><textarea asp-for="Description" class="form-control" rows="6"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Enviar ticket</button><a asp-action="MyTickets" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
